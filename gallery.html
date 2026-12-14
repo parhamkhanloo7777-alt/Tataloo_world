@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>گالری تصاویر | TATALOO WORLD</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #090909;
+      color: white;
+      font-family: inherit;
+      padding: 35px 5%;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      gap: 15px;
+    }
+
+    header h1 {
+      font-size: 25px;
+    }
+
+    header h1 span {
+      color: #e8d600;
+    }
+
+    header a {
+      color: #e8d600;
+      text-decoration: none;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .photo {
+      overflow: hidden;
+      border-radius: 10px;
+      background: #191919;
+      aspect-ratio: 4 / 5;
+      cursor: pointer;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: transform .4s ease;
+    }
+
+    .photo:hover img {
+      transform: scale(1.06);
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: rgba(0,0,0,.95);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .lightbox img {
+      max-width: 95%;
+      max-height: 90vh;
+      object-fit: contain;
+    }
+
+    .lightbox button {
+      position: absolute;
+      top: 20px;
+      left: 25px;
+      font-size: 30px;
+      color: white;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    @media (max-width: 800px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>TATALOO <span>GALLERY</span></h1>
+  <a href="index.html#gallery">← بازگشت به سایت</a>
+</header>
+
+<div class="gallery-grid">
+
+  <div class="photo">
+    <img src="assets/tataloo-11.jpg" alt="تصویر تتلو">
+  </div>
+
+  <div class="photo">
+    <img src="assets/tataloo-12.jpg" alt="تصویر تتلو">
+  </div>
+
+  <!-- برای اضافه کردن عکس‌های بیشتر، از همین الگو استفاده کن -->
+
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button onclick="closeImage()">×</button>
+  <img id="largeImage" src="" alt="تصویر بزرگ">
+</div>
+
+<script>
+  document.querySelectorAll('.photo img').forEach(img => {
+    img.addEventListener('click', () => {
+      document.getElementById('largeImage').src = img.src;
+      document.getElementById('lightbox').style.display = 'flex';
+    });
+  });
+
+  function closeImage() {
+    document.getElementById('lightbox').style.display = 'none';
+  }
+
+  document.getElementById('lightbox').addEventListener('click', e => {
+    if (e.target.id === 'lightbox') closeImage();
+  });
+</script>
+
+</body>
+</html>

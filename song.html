@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>پخش و دانلود آهنگ | TATALOO WORLD</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="assets/tataloo-logo.png" alt="لوگوی تتلو"><span>TATALOO <b>WORLD</b></span></a>
+    <a class="top-cta" href="index.html#music">بازگشت به آرشیو <span>↗</span></a>
+  </header>
+  <main class="song-page">
+    <a class="back-link" href="index.html#music">← بازگشت به آهنگ‌ها</a>
+    <section class="song-detail">
+      <div class="song-cover" id="songCover"><img src="assets/tataloo-logo.png" alt="کاور آهنگ"></div>
+      <div class="song-info">
+        <p class="eyebrow">TATALOO WORLD / MUSIC ARCHIVE</p>
+        <h1 id="songTitle">عنوان آهنگ</h1>
+        <p class="song-artist">Amir Tataloo</p>
+        <div class="song-player">
+          <audio id="songAudio" controls preload="metadata"></audio>
+          <p id="playerMessage">برای پخش آنلاین، فایل صوتی مجاز را به این آهنگ متصل کن.</p>
+        </div>
+        <div class="download-area">
+          <h2>دانلود آهنگ</h2>
+          <p>کیفیت موردنظرت رو انتخاب کن:</p>
+          <div class="download-buttons">
+            <a class="download-btn" id="download320" href="#" download>
+              <span><b>320</b><small>کیلوبیت بر ثانیه</small></span><strong>دانلود MP3 <i>↓</i></strong>
+            </a>
+            <a class="download-btn" id="download128" href="#" download>
+              <span><b>128</b><small>کیلوبیت بر ثانیه</small></span><strong>دانلود MP3 <i>↓</i></strong>
+            </a>
+          </div>
+          <p class="download-note" id="downloadMessage">لینک‌های دانلود پس از قرار دادن فایل‌های مجاز فعال می‌شوند.</p>
+        </div>
+      </div>
+    </section>
+    <section class="song-more">
+      <p class="eyebrow">MORE FROM THE ARCHIVE</p>
+      <h2>بیشتر از دنیای <em>موسیقی</em></h2>
+      <a class="btn btn-yellow" href="index.html#music">مشاهده آهنگ‌های دیگر ↙</a>
+    </section>
+  </main>
+  <footer class="footer"><a class="footer-brand" href="index.html"><img src="assets/tataloo-logo.png" alt=""><span>TATALOO <b>WORLD</b></span></a><small>آرشیو هواداری مستقل؛ فایل‌ها فقط با اجازه صاحبان حقوق منتشر شوند.</small></footer>
+  <script src="songs.js"></script>
+</body>
+</html>
